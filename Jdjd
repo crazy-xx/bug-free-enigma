@@ -1,0 +1,129 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = playerGui
+
+-- Background Frame (Glow Aura Background)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.9, 0, 0.3, 0) -- 90% width, 30% height
+frame.Position = UDim2.new(0.05, 0, 0.35, 0)
+frame.BackgroundTransparency = 1
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Red Glow Aura Effect
+local aura = Instance.new("ImageLabel")
+aura.Size = UDim2.new(1.5, 0, 1.5, 0)
+aura.Position = UDim2.new(-0.25, 0, -0.25, 0)
+aura.BackgroundTransparency = 1
+aura.Image = "rbxassetid://5028857472" -- Roblox glow texture
+aura.ImageColor3 = Color3.fromRGB(255, 0, 0)
+aura.ImageTransparency = 0.3
+aura.Parent = frame
+
+-- Animate Aura
+task.spawn(function()
+	while aura.Parent do
+		for i = 0.3, 0.6, 0.01 do
+			aura.ImageTransparency = i
+			task.wait(0.05)
+		end
+		for i = 0.6, 0.3, -0.01 do
+			aura.ImageTransparency = i
+			task.wait(0.05)
+		end
+	end
+end)
+
+-- Title Text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.2, 0)
+title.BackgroundTransparency = 1
+title.Text = "Youtube: DenoScripts"
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+-- Glowing Logo
+local logo = Instance.new("ImageLabel")
+logo.Size = UDim2.new(0.25, 0, 0.6, 0)
+logo.Position = UDim2.new(0.05, 0, 0.25, 0)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://135973110956"
+logo.Parent = frame
+
+-- Glow pulse for logo
+task.spawn(function()
+	while logo.Parent do
+		for i = 0, 10 do
+			logo.ImageTransparency = i/20
+			task.wait(0.05)
+		end
+		for i = 10, 0, -1 do
+			logo.ImageTransparency = i/20
+			task.wait(0.05)
+		end
+	end
+end)
+
+-- Progress bar background (transparent for glow)
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.6, 0, 0.1, 0)
+barBG.Position = UDim2.new(0.3, 0, 0.65, 0)
+barBG.BackgroundTransparency = 1
+barBG.Parent = frame
+
+-- Glowing progress bar fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(255, 0, 100)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBG
+
+-- Glow pulse for bar
+task.spawn(function()
+	while barFill.Parent do
+		for i = 0, 10 do
+			barFill.BackgroundTransparency = i/20
+			task.wait(0.05)
+		end
+		for i = 10, 0, -1 do
+			barFill.BackgroundTransparency = i/20
+			task.wait(0.05)
+		end
+	end
+end)
+
+-- Subtitle
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, 0, 0.15, 0)
+subtitle.Position = UDim2.new(0, 0, 0.85, 0)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Subscribe to DenoScripts"
+subtitle.TextScaled = true
+subtitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+subtitle.Font = Enum.Font.SourceSans
+subtitle.Parent = frame
+
+-- Animate loading bar
+for i = 0, 100 do
+	barFill.Size = UDim2.new(i/100, 0, 1, 0)
+	task.wait(0.2) -- ~20 seconds
+end
+
+-- Shatter Effect (fade out everything)
+for j = 1, 10 do
+	frame.BackgroundTransparency = j/10
+	title.TextTransparency = j/10
+	subtitle.TextTransparency = j/10
+	barFill.BackgroundTransparency = j/10
+	logo.ImageTransparency = j/10
+	aura.ImageTransparency = j/10
+	task.wait(0.1)
+end
+
+screenGui:Destroy()
